@@ -83,7 +83,7 @@ bool SDPMedia::sameAs(const SDPMedia* other, bool ignorePort, bool checkStarted)
     const SDPMedia& m = *other;
     if (m.transport() != m_transport)
 	return false;
-    if (m.remotePort() != m_rPort)
+    if (m.remotePort() != m_rPort && !(ignorePort && m.remotePort() && m_rPort))
 	return false;
     checkStarted = checkStarted && isStarted();
     if (!checkStarted) {
